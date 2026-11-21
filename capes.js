@@ -97,6 +97,11 @@ const BUILTIN_COLLECTIONS = [{
   preview_url: 'https://m8380139-alt.github.io/mamadcraft/capes/gold-collection.png',
   price_irt: 0, free_for_now: true,
   slugs: ['gold-soviet', 'gold-faravahar-purple', 'gold-faravahar', 'gold-lion-sun', 'gold-royal-lion']
+}, {
+  id: 'builtin-meme-2026', name: 'کالکشن میم 2026', description: '۵ کیپ میم',
+  preview_url: 'https://m8380139-alt.github.io/mamadcraft/capes/meme-collection.png',
+  price_irt: 0, free_for_now: true,
+  slugs: ['meme-2026', 'meme-2026-b', 'meme-2026-c', 'meme-2026-d', 'meme-2026-e']
 }];
 
 function button(text, cls, onClick, disabled) {
