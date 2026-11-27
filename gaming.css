@@ -1,0 +1,66 @@
+/* MamadCraft gaming layer: فقط ظاهر. برای برگرداندن، خط <link ... gaming.css> را از صفحه‌ها بردار. */
+
+/* ۱) پس‌زمینهٔ شبکهٔ HUD + خط اسکن آرام */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(255,122,0,.055) 1px,transparent 1px) 0 0/46px 46px,
+    linear-gradient(90deg,rgba(255,122,0,.055) 1px,transparent 1px) 0 0/46px 46px,
+    radial-gradient(ellipse at 50% 0,rgba(255,122,0,.10),transparent 55%);
+  -webkit-mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent,rgba(255,150,40,.07),transparent);
+  animation:gmScan 7s linear infinite}
+@keyframes gmScan{0%{transform:translateY(-160px)}100%{transform:translateY(100vh)}}
+
+/* ۲) عنوان اصلی: درخشش نئونی + گلیچ کوتاه هر چند ثانیه */
+.hero-title{filter:drop-shadow(0 0 14px rgba(255,122,0,.35));animation:gmGlitch 7s infinite}
+@keyframes gmGlitch{
+  0%,91%,100%{transform:none;filter:drop-shadow(0 0 14px rgba(255,122,0,.35))}
+  92%{transform:translate(-3px,1px);filter:drop-shadow(3px 0 0 rgba(0,229,255,.75)) drop-shadow(-3px 0 0 rgba(255,0,100,.7))}
+  94%{transform:translate(3px,-1px);filter:drop-shadow(-3px 0 0 rgba(0,229,255,.75)) drop-shadow(3px 0 0 rgba(255,0,100,.7))}
+  96%{transform:translate(-1px,0);filter:drop-shadow(0 0 14px rgba(255,122,0,.35))}
+}
+
+/* ۳) گوشه‌های HUD روی کارت‌ها */
+.feature-card,.server-card,.aparat-section{position:relative}
+.feature-card::before,.server-card::before,.aparat-section::before{content:"";position:absolute;inset:8px;z-index:1;pointer-events:none;
+  --c:var(--accent,var(--purple));
+  background:
+    linear-gradient(var(--c),var(--c)) top left/16px 2px no-repeat,
+    linear-gradient(var(--c),var(--c)) top left/2px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/16px 2px no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/2px 16px no-repeat;
+  opacity:.75;transition:inset .3s,opacity .3s}
+.feature-card:hover::before,.server-card:hover::before,.aparat-section:hover::before{inset:4px;opacity:1}
+.feature-card:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),0 12px 40px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* ۴) برچسب بخش‌ها به سبک ترمینال */
+.section-kicker::before{content:"//";margin-inline-end:7px;color:var(--orange);text-shadow:0 0 10px var(--orange)}
+.section-heading h2{text-shadow:0 0 22px rgba(255,122,0,.25)}
+
+/* ۵) دکمهٔ اصلی: ضربان نئونی */
+.hero-actions .button-primary{animation:gmPulse 2.8s ease-in-out infinite}
+@keyframes gmPulse{0%,100%{box-shadow:0 8px 28px #ff7a0040,0 0 0 0 #ff7a0055,inset 0 1px 0 #ffffff55}50%{box-shadow:0 8px 34px #ff7a0070,0 0 0 9px #ff7a0000,inset 0 1px 0 #ffffff55}}
+
+/* ۶) اسکرول‌بار و انتخاب متن */
+::selection{background:#ff7a00;color:#0a0a0c}
+html{scrollbar-color:#ff7a00 #0a0a0c}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0a0a0c}
+::-webkit-scrollbar-thumb{background:linear-gradient(#ff7a00,#ffa733);border-radius:10px;border:2px solid #0a0a0c}
+
+/* ۷) نوار پیشرفت اسکرول (مثل XP) — فقط مرورگرهای پشتیبان */
+@supports (animation-timeline:scroll()){
+  .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;transform:scaleX(0);transform-origin:left;
+    background:linear-gradient(90deg,#ff0040,#ff7a00,#ffe600,#00e676,#00b0ff,#7c4dff);
+    animation:gmXp linear both;animation-timeline:scroll(root)}
+  @keyframes gmXp{to{transform:scaleX(1)}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body::after,.hero-title,.hero-actions .button-primary,.topbar::after{animation:none!important}
+}
+@media (max-width:600px){
+  body::before{background-size:34px 34px,34px 34px,auto}
+  .feature-card::before,.server-card::before,.aparat-section::before{inset:6px}
+}
