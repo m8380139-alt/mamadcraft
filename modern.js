@@ -49,3 +49,27 @@
     mo.observe(document.body, { childList: true, subtree: true });
   } catch (e) { /* ظاهر اختیاریه؛ نباید سایت رو خراب کنه */ }
 })();
+
+// نمایشگر FPS گوشهٔ بالای صفحه (هر ثانیه یک‌بار به‌روز می‌شود)
+(function () {
+  var el = document.createElement("div");
+  el.className = "fps-meter";
+  el.setAttribute("aria-hidden", "true");
+  el.textContent = "FPS --";
+  document.body.appendChild(el);
+  var frames = 0, start = 0;
+  function tick(now) {
+    if (!start) { start = now; }
+    else {
+      frames++;
+      var passed = now - start;
+      if (passed >= 1000) {
+        // وقفهٔ طولانی (مثلاً برگشتن از تب دیگر) حساب نمی‌شود
+        if (passed < 2000) el.textContent = "FPS " + Math.round(frames * 1000 / passed);
+        frames = 0; start = now;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
