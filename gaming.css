@@ -77,3 +77,6 @@ html{scrollbar-color:#ff7a00 #0a0a0c}
 /* نمایشگر FPS */
 .fps-meter{position:fixed;top:6px;left:6px;z-index:60;pointer-events:none;direction:ltr;min-width:62px;text-align:center;
   padding:2px 8px;border:1px solid var(--line);border-radius:7px;background:#0a0a0c;color:#3ddc84;font:700 11px/1.6 'Orbitron',monospace}
+/* مکث انیمیشن‌ها فقط هنگام اسکرول (نوار پیشرفت اسکرول مستثناست) */
+.mc-scrolling *,.mc-scrolling *::before,.mc-scrolling *::after{animation-play-state:paused!important}
+.mc-scrolling .topbar::after{animation-play-state:running!important}

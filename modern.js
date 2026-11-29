@@ -73,3 +73,13 @@
   }
   requestAnimationFrame(tick);
 })();
+
+// موقع اسکرول، انیمیشن‌های تزئینی چند لحظه مکث می‌کنند تا اسکرول روان‌تر شود
+(function () {
+  var root = document.documentElement, timer = 0;
+  window.addEventListener("scroll", function () {
+    if (!timer) root.classList.add("mc-scrolling");
+    clearTimeout(timer);
+    timer = setTimeout(function () { root.classList.remove("mc-scrolling"); timer = 0; }, 180);
+  }, { passive: true });
+})();
