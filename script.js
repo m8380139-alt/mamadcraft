@@ -190,6 +190,7 @@ function updateUserUI(user) {
   openAuth.textContent = user ? displayNameOf(user) + ' · پروفایل' : 'ورود / ثبت‌نام ↗';
   if (!user && typeof closeProfile === 'function') closeProfile();
   if (typeof onChatAuth === 'function') onChatAuth(user);
+  if (typeof onOnlineAuth === 'function') onOnlineAuth(user);
 }
 function translateAuthError(error) {
   if (isNetworkError(error)) return NETWORK_MSG;
@@ -658,6 +659,66 @@ chatForm.addEventListener('submit', async event => {
 })();
 
 // ---------- شروع: بازیابی نشست قبلی ----------
+// ---------- Online users ----------
+// هر ۳۰ ثانیه حضور خودمان ثبت می‌شود؛ ویوی online_users فقط ۹۰ ثانیهٔ اخیر را برمی‌گرداند
+const ONLINE_BEAT_MS = 30000;
+let onlineTimer = null;
+let onlineUserId = null;
+
+function renderOnline(users) {
+  const list = document.getElementById('onlineList');
+  list.textContent = '';
+  users.forEach(u => {
+    const name = u.name || '?';
+    const item = document.createElement('li');
+    item.className = 'online-user';
+    const box = document.createElement('span');
+    box.className = 'chat-avatar';
+    const url = safeAvatar(u.avatar);
+    if (url) {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+      box.appendChild(img);
+    } else {
+      box.textContent = Array.from(name)[0].toUpperCase();
+    }
+    const label = document.createElement('span');
+    label.className = 'online-name';
+    label.textContent = name;
+    item.append(box, label);
+    list.appendChild(item);
+  });
+  document.getElementById('onlineCount').textContent = users.length.toLocaleString('fa-IR');
+}
+async function onlineTick() {
+  const id = onlineUserId;
+  if (!id || document.hidden) return;
+  try {
+    await gql('mutation { insert_presence_one(object: {}, on_conflict: {constraint: presence_pkey, update_columns: [last_seen]}) { user_id } }');
+    const data = await gql('query { online_users(order_by: {name: asc}, limit: 100) { id name avatar } }');
+    if (onlineUserId !== id) return;
+    renderOnline(data.online_users);
+    document.getElementById('onlinePanel').hidden = false;
+  } catch (e) {
+    // اگر جدول هنوز ساخته نشده یا اینترنت قطع است، بخش پنهان می‌ماند
+    document.getElementById('onlinePanel').hidden = true;
+  }
+}
+function onOnlineAuth(user) {
+  const id = user ? user.id : null;
+  if (id === onlineUserId) return;
+  clearInterval(onlineTimer);
+  onlineUserId = id;
+  document.getElementById('onlinePanel').hidden = true;
+  renderOnline([]);
+  if (!id) return;
+  // بعد از پایان applySession اجرا شود
+  setTimeout(onlineTick, 0);
+  onlineTimer = setInterval(onlineTick, ONLINE_BEAT_MS);
+}
+document.addEventListener('visibilitychange', onlineTick);
+
 (function initSession() {
   const stored = loadStoredSession();
   if (!stored || !stored.refreshToken) return;

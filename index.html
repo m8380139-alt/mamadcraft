@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
 <link rel="stylesheet" href="modern.css?v=1" />
 <link rel="stylesheet" href="gaming.css?v=1" />
 </head>
@@ -85,6 +85,10 @@
           <button class="button button-primary" id="chatLogin" type="button">ورود / ثبت‌نام</button>
         </div>
         <div class="chat-box" id="chatBox" hidden>
+          <div class="online-panel" id="onlinePanel" hidden>
+            <div class="online-title"><i></i> افراد آنلاین <b id="onlineCount">۰</b></div>
+            <ul class="online-list" id="onlineList"></ul>
+          </div>
           <div class="chat-list" id="chatList" aria-live="polite"></div>
           <form class="chat-form" id="chatForm" autocomplete="off">
             <input id="chatInput" maxlength="300" placeholder="یه پیام بنویس..." aria-label="پیام">
@@ -150,7 +154,7 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 <script src="modern.js?v=1" defer></script>
 </body>
 </html>
