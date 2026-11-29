@@ -64,3 +64,13 @@ html{scrollbar-color:#ff7a00 #0a0a0c}
   body::before{background-size:34px 34px,34px 34px,auto}
   .feature-card::before,.server-card::before,.aparat-section::before{inset:6px}
 }
+
+/* ۸) روان‌سازی: همان ظاهر و انیمیشن‌ها، بدون بلورهای سنگین */
+.ambient{filter:none;width:640px;height:640px;margin:-160px;opacity:.09}
+.ambient-one{background:radial-gradient(circle closest-side,var(--purple),transparent)}
+.ambient-two{background:radial-gradient(circle closest-side,var(--green),transparent)}
+.topbar,.topbar.is-scrolled{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,8,6,.95)}
+.button-ghost,.button-aparat{-webkit-backdrop-filter:none;backdrop-filter:none}
+.modal-backdrop,.lightbox{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* انیمیشن‌های بخشی که روی صفحه دیده نمی‌شود موقتاً متوقف می‌شود */
+.mc-paused,.mc-paused *,.mc-paused *::before,.mc-paused *::after{animation-play-state:paused!important}

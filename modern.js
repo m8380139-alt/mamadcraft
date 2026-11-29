@@ -7,6 +7,12 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
+    var hero = document.querySelector(".hero");
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        hero.classList.toggle("mc-paused", !entries[entries.length - 1].isIntersecting);
+      }).observe(hero);
+    }
     if (!("IntersectionObserver" in window) ||
         (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
 
