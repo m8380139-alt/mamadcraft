@@ -72,9 +72,13 @@ html{scrollbar-color:#ff7a00 #0a0a0c}
 .topbar,.topbar.is-scrolled{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,8,6,.95)}
 .button-ghost,.button-aparat{-webkit-backdrop-filter:none;backdrop-filter:none}
 .modal-backdrop,.lightbox{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* انیمیشن‌های بخشی که روی صفحه دیده نمی‌شود موقتاً متوقف می‌شود */
+.mc-paused,.mc-paused *,.mc-paused *::before,.mc-paused *::after{animation-play-state:paused!important}
 /* نمایشگر FPS */
 .fps-meter{position:fixed;top:6px;left:6px;z-index:60;pointer-events:none;direction:ltr;min-width:62px;text-align:center;
   padding:2px 8px;border:1px solid var(--line);border-radius:7px;background:#0a0a0c;color:#3ddc84;font:700 11px/1.6 'Orbitron',monospace}
-/* انیمیشن‌های تکرارشوندهٔ تزئینی خاموش‌اند (برای برگرداندن، این بلوک را بردار) */
+/* مکث انیمیشن‌ها فقط هنگام اسکرول (نوار پیشرفت اسکرول مستثناست) */
+.mc-scrolling *,.mc-scrolling *::before,.mc-scrolling *::after{animation-play-state:paused!important}
+.mc-scrolling .topbar::after{animation-play-state:running!important}
+/* خط نور متحرک پس‌زمینه خاموش است */
 body::after{display:none}
-.cube-large,.cube-small,.hero-logo,.dl-logo,.live-pill,.meta-dot,.hero-title,.hero-actions .button-primary{animation:none}
