@@ -660,7 +660,7 @@ chatForm.addEventListener('submit', async event => {
 
 // ---------- شروع: بازیابی نشست قبلی ----------
 // ---------- Online users ----------
-// هر ۳۰ ثانیه حضور خودمان ثبت می‌شود؛ ویوی online_users فقط ۹۰ ثانیهٔ اخیر را برمی‌گرداند
+// هر ۳۰ ثانیه حضور خودمان ثبت می‌شود؛ ویوی site_online فقط ۹۰ ثانیهٔ اخیر را برمی‌گرداند
 const ONLINE_BEAT_MS = 30000;
 let onlineTimer = null;
 let onlineUserId = null;
@@ -696,9 +696,9 @@ async function onlineTick() {
   if (!id || document.hidden) return;
   try {
     await gql('mutation { insert_presence_one(object: {}, on_conflict: {constraint: presence_pkey, update_columns: [last_seen]}) { user_id } }');
-    const data = await gql('query { online_users(order_by: {name: asc}, limit: 100) { id name avatar } }');
+    const data = await gql('query { site_online(order_by: {name: asc}, limit: 100) { id name avatar } }');
     if (onlineUserId !== id) return;
-    renderOnline(data.online_users);
+    renderOnline(data.site_online);
     document.getElementById('onlinePanel').hidden = false;
   } catch (e) {
     // اگر جدول هنوز ساخته نشده یا اینترنت قطع است، بخش پنهان می‌ماند
